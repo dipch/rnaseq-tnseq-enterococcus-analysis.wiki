@@ -6,6 +6,11 @@ This log tracks daily contributions to the RNA-seq and TnSeq analysis project fo
 
 | Date | Activity | Commit Hash | GitHub Issue |
 |------|----------|-------------|--------------|
+| 2026-03-26 | wiki: create Project Plan page | wiki | — |
+| 2026-03-26 | wiki: create Error Log page | wiki | [#4](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/issues/4) |
+| 2026-03-26 | wiki: add Footer | wiki | — |
+| 2026-03-26 | wiki: add Sidebar | wiki | — |
+| 2026-03-26 | wiki: create Daily Work Log | wiki | [#3](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/issues/3) |
 | 2026-03-26 | docs(readme): update to-do list | [`fc6d4cd`](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/commit/fc6d4cd) | — |
 | 2026-03-25 | feat: enable SSH agent forwarding for remote GitHub access | [`8771f6b`](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/commit/8771f6b) | [#2](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/issues/2) |
 | 2026-03-25 | fix: add script to push ghostty terminfo over ssh | [`8103eb1`](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/commit/8103eb1) | [#1](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/issues/1) |

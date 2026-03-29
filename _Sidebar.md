@@ -1,11 +1,10 @@
 ### 🧭 Navigation
 * [🏠 Home](Home)
 
-### 🚀 Getting Started
-* [Installation Guide](Installation)
-* [Configuration & Setup](Configuration)
+### 📋 Project
+* [Project Plan](Project-Plan)
 
-### 💻 Development
+### 🔬 Analyses
 
 ### 📚 Maintenance & Logs
 * [Daily Work Log](Daily-Work-Log)
