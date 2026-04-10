@@ -61,7 +61,7 @@ The aim of this project is to replicate the experiments from the article **RNA-s
 
 ### Workflow Diagrams
 
-![Workflow Diagram](rnaseq-tnseq-enterococcus-analysis.wiki/wf.png)
+![Workflow Diagram](wf.png)
 
 ### Overview Table
 
