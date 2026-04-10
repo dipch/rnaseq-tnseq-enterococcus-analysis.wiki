@@ -6,6 +6,12 @@ This log tracks daily contributions to the RNA-seq and TnSeq analysis project fo
 
 | Date | Activity | Commit Hash | GitHub Issue |
 |------|----------|-------------|--------------|
+| 2026-04-11 | wiki: added AI Usage declaration and updated Footer and Sidebar | wiki | |
+| 2026-04-10 | wiki: finalized and submitted project plan | wiki | [#5](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/issues/5) |
+| 2026-04-09 | wiki: updated project plan | wiki | — |
+| 2026-04-08 | Looked through uppmax dataset directories |  | — |
+| 2026-04-04 | Literature Review |  | — |
+| 2026-03-27 | Literature Review |  | — |
 | 2026-03-26 | wiki: create Project Plan page | wiki | — |
 | 2026-03-26 | wiki: create Error Log page | wiki | [#4](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/issues/4) |
 | 2026-03-26 | wiki: add Footer | wiki | — |
