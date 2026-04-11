@@ -27,9 +27,8 @@ The aim of this project is to replicate the experiments from the article **RNA-s
 
 ### Key Biological Questions
 
-1. What genes allow _E. faecium_ to grow in human blood serum?
-2. Which metabolic pathways (purine/nucleotide biosynthesis, carbohydrate metabolism) are upregulated in serum?
-3. Which genes are essential for serum growth (identified via Tn-Seq)?
+1. What genes allow _E. faecium_ to grow and adapt in human blood serum?
+2. Which genes that are differentially expressed between human serum and rich medium
 
 
 
