@@ -30,3 +30,37 @@ Host *
   IdentityFile ~/.ssh/id_ed25519
 ```
 **Reference:** [Issue #2](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/issues/2), Commit: `8771f6b`
+
+---
+
+## [2026-04-15] Canu nanopore assembly aborted — read coverage too low
+
+**Issue:** Canu aborted during the nanopore assembly of *E. faecium* E745 with the following error:
+```
+-- ERROR:  Read coverage (2.2) lower than allowed.
+-- ERROR:    stopOnLowCoverage = 10
+-- ERROR:
+-- ERROR:  This could be caused by an incorrect genomeSize or poor
+-- ERROR:  quality reads that cound not be sufficiently corrected.
+-- ERROR:
+-- ERROR:  You can force Canu to continue by decreasing parameter
+-- ERROR:  stopOnLowCoverage (and possibly minInputCoverage too).
+-- ERROR:  Be warned that the quality of corrected reads and/or
+-- ERROR:  contiguity of contigs will be poor.
+--
+
+ABORT:
+ABORT: canu 2.3
+ABORT: Don't panic, but a mostly harmless error occurred and Canu stopped.
+ABORT: Try restarting.  If that doesn't work, ask for help.
+ABORT:
+```
+**Cause:** intial search on Biostar forum for similar issues indicatees an incorrect `genomeSize` parameter.
+
+**Solution:**
+unresolved
+
+**Action:** 
+unresolved
+
+**Reference:** Log commit hash: [bc75390](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/commit/bc75390da79e6e048556081dd90add5947259f94)

@@ -6,7 +6,17 @@ This log tracks daily contributions to the RNA-seq and TnSeq analysis project fo
 
 | Date | Activity | Commit Hash | GitHub Issue |
 |------|----------|-------------|--------------|
+| 2026-04-16 | feat(script): added assembly polishing script for pacbio+illumina | [`3a12d18`](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/commit/3a12d18) | — |
+| 2026-04-16 | refactor: changed flagstat output dir to nobackup and adjusted core/time limits | [`8a0bf33`](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/commit/8a0bf33) | — |
+| 2026-04-15 | feat(utils): added shared paths.sh helper, symlink check, elapsed time calc, and trap signal for scripts | [`509e860`](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/commit/509e860) | — |
+| 2026-04-15 | feat(script): added SPAdes hybrid assembly script (illumina + pacbio); added logs and outputs | [`5e88fbe`](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/commit/5e88fbe) | — |
+| 2026-04-15 | feat(script): added canu assembly scripts for pacbio and nanopore; nanopore assembly failed (debug pending) | [`106a105`](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/commit/106a105) | — |
+| 2026-04-15 | feat(script): added post-trim processing script; added postprocessing logs and outputs | [`cc013b7`](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/commit/cc013b7) | — |
+| 2026-04-15 | feat(script): added RNA read trimming script; added trimming logs | [`664dd0b`](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/commit/664dd0b) | — |
+| 2026-04-15 | feat(script): added preprocessing script with fastqc support for fasta files; added raw data symlink and preprocessing logs | [`5c52e76`](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/commit/5c52e76) | — |
+| 2026-04-14 | chore: added script to create dataset symlinks and sample_information.csv metadata | [`f01ca3f`](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/commit/f01ca3f) | — |
 | 2026-04-11 | wiki: added AI Usage declaration and updated Footer and Sidebar | wiki | |
+| 2026-04-10 | docs(readme): update task list | [`a53f0d7`](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/commit/a53f0d7) | — |
 | 2026-04-10 | wiki: finalized and submitted project plan | wiki | [#5](https://github.com/dipch/rnaseq-tnseq-enterococcus-analysis/issues/5) |
 | 2026-04-09 | wiki: updated project plan | wiki | — |
 | 2026-04-08 | Looked through uppmax dataset directories |  | — |
