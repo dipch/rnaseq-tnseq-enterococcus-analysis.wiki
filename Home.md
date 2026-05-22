@@ -14,12 +14,10 @@ _Image: Collage of *Enterococcus faecium* colony images from the DIBaS dataset [
 - [Project Plan](Project-Plan) — Aims, workflow overview, data management plan, UPPMAX directory structure
 
 **Analyses**
-- Quality Control — FastQC and MultiQC results, trimming decisions
-- Genome Assembly — Canu and SPAdes assembly runs and outputs
-- Assembly Evaluation — QUAST, BUSCO, SNP calling, synteny analysis
-- Annotation — Prokka structural annotation, EggNOGmapper functional annotation
-- RNA-Seq — Read mapping, count tables, differential expression results
-- Tn-Seq — Transposon mapping, fitness scoring, essential gene identification
+- [Quality Control](Quality-Control) — Raw + post-trim FastQC / MultiQC summary, Trimmomatic parameters and survival statistics, and Grade 4 Q1–Q6 answers
+- [Genome Assembly and Evaluation](Genome-Assembly-and-Evaluation) — Canu / Flye / SPAdes assemblies, Pilon polishing, QUAST + BUSCO + MUMmer evaluation, and Grade 4 Q7–Q14 answers
+- [RNA Mapping, Counting & Expression](RNA-Mapping-Counting-Expression) — BWA-MEM mapping, HTSeq counts, DESeq2 (serum vs BHI), and Grade 4 Q19–Q27 answers
+- [Grade 4 & 5 Questions](Grade-4-and-5-Questions) — Full course Q&A index (Grade 4 Q1–27 and Grade 5 extras)
 
 **Logs**
 - [Daily Work Log](Daily-Work-Log) — Chronological record of work sessions
