@@ -9,7 +9,6 @@
 * [Genome Assembly and Evaluation](Genome-Assembly-and-Evaluation)
 * [Genome Annotation](Genome-Annotation)
 * [RNA Mapping, Counting & Expression](RNA-Mapping-Counting-Expression)
-* [Grade 4 & 5 Questions](Grade-4-and-5-Questions)
 
 ### Logs
 * [Daily Work Log](Daily-Work-Log)

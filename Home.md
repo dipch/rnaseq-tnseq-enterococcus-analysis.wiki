@@ -17,7 +17,6 @@ _Image: Collage of *Enterococcus faecium* colony images from the DIBaS dataset [
 - [Quality Control](Quality-Control) — Raw + post-trim FastQC / MultiQC summary, Trimmomatic parameters and survival statistics, and Grade 4 Q1–Q6 answers
 - [Genome Assembly and Evaluation](Genome-Assembly-and-Evaluation) — Canu / Flye / SPAdes assemblies, Pilon polishing, QUAST + BUSCO + MUMmer evaluation, and Grade 4 Q7–Q14 answers
 - [RNA Mapping, Counting & Expression](RNA-Mapping-Counting-Expression) — BWA-MEM mapping, HTSeq counts, DESeq2 (serum vs BHI), and Grade 4 Q19–Q27 answers
-- [Grade 4 & 5 Questions](Grade-4-and-5-Questions) — Full course Q&A index (Grade 4 Q1–27 and Grade 5 extras)
 
 **Logs**
 - [Daily Work Log](Daily-Work-Log) — Chronological record of work sessions
