@@ -237,7 +237,35 @@ The reference E745 genome (RefSeq `GCF_001750885.1`) is **3,168,410 bp** (chromo
 | spades_scaffolds_pacbio_illumina_isolate | 3,082,492 | 97.3 % |
 | spades_scaffolds_nanopore_illumina | 3,141,506 | 99.2 % |
 
-## 4. Grade 5 questions — Assembly evaluation extra methods (BUSCO and Mummerplot/ACT)
+## 4. Grade 5 Questions - Polishing
+### 1. What types of corrections were made?
+* SNPs 
+* Insertions
+* Deletions
+* Complex
+
+### 2. How many corrections of each type?
+
+245 total
+* Insertions	174
+* Deletions	46
+* SNPs	18
+* Complex	7
+
+### 3. How did QUAST change after polishing?
+* indel error rate dropped by 50% (15.26 → 8.31 per 100 kbp)
+* Contiguity (N50, contig count, genome fraction) etc remained changed
+
+### 4. Why do we typically use Illumina reads for polishing?
+
+Illumina short reads are highly accurate compared to long reads. Long reads are less accurate but they have high contiguity to span repeats and can produce an almost complete assembly. But per base accuracy is lower. Which is the opposite of Illumina short reads and hence Illumina short reads can complement the issue.
+
+### 5. What does the polishing result tell you about the original assembly?
+
+The original Canu assembly was quite good. No of Contigs, N50, NGA50, Largest contigs etc remained unchaged. The most noticeable improves was in indels rate. If original assembly was used for downstream analysis it would still produced satisfactory result.
+
+
+## 5. Grade 5 questions — Assembly evaluation extra methods (BUSCO and Mummerplot/ACT)
 
 ## Q1 — Which BUSCO dataset did you use and why?
 
