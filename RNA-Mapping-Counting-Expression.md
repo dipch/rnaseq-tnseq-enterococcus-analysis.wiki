@@ -36,8 +36,16 @@ Since the reference assembly was generated from the same E745 strain high mappin
 For RNA-seq, **coverage variation across the genome is expression level, not assembly quality**. Three patterns dominate:
 
 1. **rRNA operons** are the tallest peaks in every library — rRNA is the most abundant transcript class even after rRNA depletion, and HTSeq counts these reads as `__no_feature` because Prokka annotates the rRNA loci as `rRNA`, not `CDS` (we counted only `CDS`). This single fact explains the very large `__no_feature` numbers in §3.2.
-2. **Condition-specific peaks.** In the three serum libraries (and only there), the purine-biosynthesis cluster (`EFM745_02601–02613`, the *pur* operon) shows ~100–1 000× coverage above baseline — direct visual confirmation of the +8 to +9 LFC observed in DESeq2.
-3. **Baseline housekeeping plateau.** Most of the chromosome sits at a flat low-to-moderate coverage; that is the bulk of constitutively expressed genes.
+2. **Condition-specific peaks.** From the DESeq2 result the strongest signals are from purine biosynthesis operons with Log2FoldChange varies between +8 to +9.
+![203](20-3.png)
+Raw HTSeq read count from the count files showing if genes are expressed differently between conditions. In general, the counts are low in all three BHI replicates and very high in all three serum replicates. E.g. Here, purS counts for bhi replicates are 18, 12 and 6 (average 12) whereas counts for serum replicates are 6478, 7059 and 6936. (average 6821) which is 568x higher than bhi condition. Similar patterns can be seen for other genes.  
+![202](20-2.png)
+From normalized counts a similar pattern can be seen, purS normalized counts for bhi replicates are 16, 11 and 6 (average 11) whereas normalized counts for serum replicates are 7460, 6973 and 7378. (average 7270) which is 661x higher than bhi condition. Similar patterns can be seen for other genes.  
+![204](20-4.png)
+ If we consider top 15 genes than min 6.9 to max +9.3 to be specific, if LFC is +10 then, fold change fold(2^LFC) = 1024x, if LFC is +7 then, fold change fold(2^LFC) = 128x. (~128x-1024x to be precide)
+
+
+4. **Baseline housekeeping plateau.** Most of the chromosome sits at a flat low-to-moderate coverage; that is the bulk of constitutively expressed genes.
 
 Coverage at the **plasmid contigs** is much lower than the chromosome, reflecting both lower copy number per cell and lower transcriptional activity of plasmid-borne genes in these growth conditions.
 
