@@ -33,24 +33,25 @@ Since the reference assembly was generated from the same E745 strain high mappin
 
 **Q20. What do you interpret from your read coverage differences across the genome?**
 
-For RNA-seq, **coverage variation across the genome is expression level, not assembly quality**. Three patterns dominate:
+| Contig | Length | BHI | Serum |
+|---------|--------|------:|-------:|
+| tig00000001 (chromosome) | 2.78 Mb | 903× | 755× |
+| tig00000002 | 219 kb | 107× | 185× |
+| tig00000003 | 28.9 kb | 160× | 248× |
+| tig00000004 | 14.7 kb | 28× | 33× |
+| tig00000005 | 40 kb | 330× | 1250× |
+| tig00000006 | 15 kb | 43× | 61× |
+| tig00000007 | 16 kb | 118× | 334× |
+| tig00000009 | 24.9 kb | 25× | 42× |
+| tig00000010 | 15.5 kb | 75× | 93× |
+| tig00000011 | 7 kb | 80× | 101× | 
 
-1. **rRNA operons** are the tallest peaks in every library — rRNA is the most abundant transcript class even after rRNA depletion, and HTSeq counts these reads as `__no_feature` because Prokka annotates the rRNA loci as `rRNA`, not `CDS` (we counted only `CDS`). This single fact explains the very large `__no_feature` numbers in §3.2.
-2. **Condition-specific peaks.** From the DESeq2 result the strongest signals are from purine biosynthesis operons with Log2FoldChange varies between +8 to +9.
 
-![203](20-3.png)
-Raw HTSeq read count from the count files showing if genes are expressed differently between conditions. In general, the counts are low in all three BHI replicates and very high in all three serum replicates. E.g. Here, purS counts for bhi replicates are 18, 12 and 6 (average 12) whereas counts for serum replicates are 6478, 7059 and 6936. (average 6821) which is 568x higher than bhi condition. Similar patterns can be seen for other genes.  
-
-![202](20-2.png)
-From normalized counts a similar pattern can be seen, purS normalized counts for bhi replicates are 16, 11 and 6 (average 11) whereas normalized counts for serum replicates are 7460, 6973 and 7378. (average 7270) which is 661x higher than bhi condition. Similar patterns can be seen for other genes.  
-
-![204](20-4.png)
- If we consider top 15 genes than min 6.9 to max +9.3 to be specific, if LFC is +10 then, fold change fold(2^LFC) = 1024x, if LFC is +7 then, fold change fold(2^LFC) = 128x. (~128x-1024x to be precide)
+The chromosome (tig00000001) carries the most coverage because it contains most of the expressed genes in the cell. The chromosome has lower coverage in serum than in BHI (903x vs 755x) which might be due to lower total chromosomal transcript abundance in serum. Coverage for plasmid contigs are much lower than chromosome which might be due to lower transcriptional activity. Interestingly, tig00000005 contig, which increases from 330× in bhi to 1250× coverage in serum. This unusually large increase suggests that this contig contains genes that become highly expressed in serum conditions and present at a high copy number per cell than chromosome. However, since we have only mean coverage for three replicates per condition, it's not optimal to determine the statistical significance and biological interpretation just from this metric only.
 
 
-4. **Baseline housekeeping plateau.** Most of the chromosome sits at a flat low-to-moderate coverage; that is the bulk of constitutively expressed genes.
 
-Coverage at the **plasmid contigs** is much lower than the chromosome, reflecting both lower copy number per cell and lower transcriptional activity of plasmid-borne genes in these growth conditions.
+
 
 **Q21. Do you see big differences between replicates?**
 
@@ -95,8 +96,86 @@ The count distribution here is rightly skewed. Some genes have zero or low count
 `DESeq2` 1.x was used to identify which genes are significantly up or down regulated between two different experimental conditions, BHI and serum and then compared with the outcome of original study.
 
 
+### 4.2 Discussion & Conclusion
+#### 4.2.1 PCA
+![PCA](pca.png)
 
-### 4.2 Grade 4 Questions (Differential expressions)
+PCA plot suggest that there is a clear separation between replicates of Serum and BHI condition meaning growth condition is the main differentiating factor between the replicate variances. The variance of intra condition cluster replicates is far less than the inter condition cluster replicates which suggest replcates within each condition are similar. 
+
+#### 4.2.2 Volcano Plot
+![Volcano plot — serum vs BHI](volcano.png)
+
+From the volcano plot of the serum and BHI comparison. Every dot is one gene. On the x-axis is the log-2 fold change of which, to the right are genes turned on in serum, to the left genes turned on in BHI. On the y-axis  the higher up a gene sits, the more confident about its change. The dashed lines are significance cut-offs threshold. The genes furthest up and to the right the strongest serum-induced genes (acquisition and nucleotide biosynthesis etc)
+
+#### 4.2.3 DESeq2
+| Category | Count |
+|---|---:|
+| Total annotated CDS | 3,079 |
+| Total genes analysed (DESeq2) | 2,876 |
+| Significantly upregulated in serum | 621 |
+| Significantly downregulated in serum | 597 |
+| **Total DEGs** | **1,218** |
+
+
+My Prokka annotation has 3,079 CDS total. After filtering out, 2876 genes were tested by DESeq2. This analysis calls 1,218 significant DEGs (padj < 0.05 and |log2FC| > 1): 621 up in serum and 597 up in BHI. The paper's RNA-seq reported 860 DEGs, this is mostly due to difference in significance cutoff value but, importantly the strongest signals agree with paper.
+
+| Direction | Module | Representative genes | log₂FC | COG / pathway |
+|---|---|---|---|---|
+| ↑ in serum | De novo purine biosynthesis | purS, purF, purM, purH (+5 more) | +8 to +9 | F / ko00230 |
+| ↑ in serum | Peptide import (Opp/Dpp) | oppB, oppD, oppF, dppC, dppE | +6 to +7 | E / ko02010 |
+| ↑ in serum | Iron / siderophore import | yclN, yclO, yclP, yclQ | +5 to +6 | P / ko02010 |
+| ↑ in serum | Stress response | gspA, clpP | +6 to +7 | O |
+| ↓ in serum | Fatty-acid biosynthesis (FAS-II) | fabD, fabF, fabG, acpA, accA/B/D | −4.9 to −5.7 | I / ko00061 |
+| ↓ in serum | Sugar PTS systems | lacS, lacC, fruA, ptsG, scrB | −2.5 to −6 | G / ko02060 |
+
+
+From the DESeq2 result the strongest signals are from purine biosynthesis operons with Log2FoldChange varies between +8 to +9.
+
+![203](20-3.png)
+Raw HTSeq read count from the count files showing if genes are expressed differently between conditions. In general, the counts are low in all three BHI replicates and very high in all three serum replicates. E.g. Here, purS counts for bhi replicates are 18, 12 and 6 (average 12) whereas counts for serum replicates are 6478, 7059 and 6936. (average 6821) which is 568x higher than bhi condition. Similar patterns can be seen for other genes.  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Human serum is lacks of free nucleobases and nucleosides, so to replicate its DNA/RNA the cell must synthesise purines and pyrimidines from scratch. 
+Serum offers little free sugar but abundant protein/peptide. Inducing oligo- and di-peptide (oppB, dppC etc) transporters lets the cell collect host-derived peptides as a nitrogen, amino-acid and carbon source. Serum is also iron-restricted. Up-regulating a gene for iron acquisition system is a way for a bloodstream pathogen to collect host iron. Overall, purine biosynthesis, nutrient collecting and stress adaptation proteins are upregulated in serum. Fatty-acid biosynthesis (fabD/F/G/H, acpA, accA/B/D) genes are the  strongly repressed here. Also sugar uptake systems are tuned off since sugar are scarce in serum. Overall, serum triggers a shift from fast biosynthetic growth to a nutrient-acquisition, nucleotide synthesis and stress defence phase.
+
+This matches with findings and conclusion of Paper I (Zhang et al. 2017). They profiled the same strain under the same two conditions (human serum vs BHI) using two methods: RNA-seq and Tn-seq which is what identified and validated their key serum-growth genes). Where, from RNA-seq, the purine-biosynthesis cluster was among the most up-regulated genes, and by Tn-seq that de novo nucleotide biosynthesis (purD, purH, purL, pyrK_2, pyrF) is required for growth in serum, this strongly supports the finding of my experiment. To conclude my RNA-seq analyses reproduces the central conclusion of Zhang et al. 2017 — strong serum-induced up-regulation of de novo purine biosynthesis as the top signal. 
+
+
+### 4.3 Grade 4 Questions (Differential expressions)
 
 **Q23. If your expression results differ from those in the published article, why could it be?**
 
@@ -127,3 +206,74 @@ Because of different number of reads and size, normalization step was needed. DE
 Three replicate per condition is the minimum suggested practice, increasing biological replicate will make the expression analyses more robust as it would improve detection of smaller effects. Also, increasing sequencing depth can help recovering weakly expressed genes.
 
 ---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
